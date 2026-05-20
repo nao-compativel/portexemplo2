@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nome da Empresa | Portfólio de Produtos</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="container">
+        <h1>
+          <span id="company-name">Nome da Empresa</span>
+          <small>| Portfólio</small>
+        </h1>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="search-container">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Busque por código, barras, descrição ou marca..."
+        />
+        <div id="search-count" class="search-count">Carregando produtos...</div>
+      </section>
+
+      <section class="table-container">
+        <table id="products-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descrição</th>
+              <th>Marca</th>
+              <th>Preço</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </section>
+
+      <div class="pagination-container">
+        <button id="prev-page" disabled>&laquo; Anterior</button>
+        <span id="page-info">Página 1 de 1</span>
+        <button id="next-page" disabled>Próxima &raquo;</button>
+      </div>
+    </main>
+
+    <div id="btn-carrinho-flutuante" class="carrinho-flutuante">
+      🛒 <span id="carrinho-contador">0</span>
+    </div>
+
+    <div id="product-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-button" onclick="fecharModal('product-modal')"
+          >&times;</span
+        >
+        <h2 id="modal-title">Detalhes do Produto</h2>
+        <hr />
+        <div id="modal-details"></div>
+
+        <div class="compra-secao">
+          <div class="qtd-seletor">
+            <button type="button" id="btn-menos">-</button>
+            <input type="number" id="input-qtd" value="1" min="1" />
+            <button type="button" id="btn-mais">+</button>
+          </div>
+          <button id="btn-add-carrinho" class="btn-sucesso">
+            Adicionar ao Carrinho
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-button" onclick="fecharModal('cart-modal')"
+          >&times;</span
+        >
+        <h2>Seu Carrinho</h2>
+        <hr />
+        <div id="cart-items-container"></div>
+        <div class="cart-total-container">
+          <strong>Total do Pedido:</strong>
+          <span id="cart-total-valor">R$ 0,00</span>
+        </div>
+        <div class="form-pedido">
+          <input
+            type="text"
+            id="cliente-nome"
+            placeholder="Seu Nome *"
+            required
+          />
+          <input
+            type="text"
+            id="cliente-endereco"
+            placeholder="Endereço de Entrega (Opcional)"
+          />
+        </div>
+        <button id="btn-enviar-whatsapp" class="btn-whatsapp">
+          🚀 Enviar Pedido via WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

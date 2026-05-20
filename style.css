@@ -1,0 +1,516 @@
+/* ==========================================================================
+   VARIÁVEIS DE CUSTOMIZAÇÃO
+   Altere os valores abaixo para mudar a identidade visual de cada cliente
+   ========================================================================== */
+:root {
+  --primary-color: #0056b3; /* Cor principal (Header, botões, destaques) */
+  --accent-color: #e67e22; /* Cor de destaque (Badges, preço promocional) */
+  --bg-color: #f4f6f9; /* Fundo da página */
+  --card-bg: #ffffff; /* Fundo da tabela e do modal */
+  --text-color: #2c3e50; /* Cor do texto principal */
+  --text-muted: #7f8c8d; /* Cor de textos secundários */
+  --border-color: #dcdde1; /* Cor das bordas e divisores */
+  --hover-color: #f8f9fa; /* Cor ao passar o mouse na linha da tabela */
+  --font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ==========================================================================
+   RESET E ESTILOS GLOBAIS
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  padding-bottom: 40px;
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   CABEÇALHO (HEADER)
+   ========================================================================== */
+.main-header {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  padding: 25px 0;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.main-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.main-header h1 small {
+  font-weight: 300;
+  opacity: 0.8;
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   BARRA DE PESQUISA E CONTADOR
+   ========================================================================== */
+.search-container {
+  margin-bottom: 25px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+#search-input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.15);
+}
+
+.search-count {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-weight: 500;
+  padding-left: 5px;
+}
+
+/* ==========================================================================
+   TABELA DE PRODUTOS
+   ========================================================================== */
+.table-container {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  overflow-x: auto; /* Garante que a tabela não quebre em telas menores */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 15px;
+}
+
+th {
+  background-color: #f8f9fa;
+  color: var(--text-color);
+  font-weight: 600;
+  padding: 16px;
+  border-bottom: 2px solid var(--border-color);
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+/* Estilização interna da tabela */
+tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: var(--hover-color);
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Código do produto em formato de código/etiqueta */
+td code {
+  background-color: #f1f2f6;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: Consolas, Monaco, monospace;
+  color: #57606f;
+  font-size: 13px;
+}
+
+/* Badge de Oferta/Promoção */
+.badge-promo {
+  background-color: var(--accent-color);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-left: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   PAGINAÇÃO
+   ========================================================================== */
+.pagination-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+  gap: 20px;
+}
+
+.pagination-container button {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.pagination-container button:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+
+.pagination-container button:disabled {
+  background-color: var(--border-color);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+#page-info {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+/* ==========================================================================
+   JANELAS MODAIS (ESTRUTURA INTELIGENTE E CONTROLADA)
+   ========================================================================== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(44, 62, 80, 0.6);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 4vh auto;
+  padding: 25px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 530px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: slideDown 0.3s ease-out;
+
+  /* LIMITAÇÃO DE ALTURA (Previne estouro em telas pequenas) */
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.close-button {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  font-size: 30px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: color 0.2s;
+  line-height: 1;
+  z-index: 10;
+}
+
+.close-button:hover {
+  color: #000000;
+}
+
+.modal-content h2 {
+  font-size: 20px;
+  color: var(--text-color);
+  margin-bottom: 12px;
+  padding-right: 35px;
+  flex-shrink: 0; /* Impede o título de achatar */
+}
+
+.modal-content hr {
+  border: 0;
+  height: 1px;
+  background-color: var(--border-color);
+  margin-bottom: 15px;
+  flex-shrink: 0;
+}
+
+/* Área de Rolagem dos Detalhes do Produto */
+#modal-details {
+  overflow-y: auto;
+  margin-bottom: 15px;
+  padding-right: 5px;
+}
+
+/* Itens de detalhe dentro do modal */
+.detail-entry {
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: #4a5568;
+}
+
+.detail-entry strong {
+  color: var(--text-color);
+  display: inline-block;
+  width: 180px; /* Alinha os títulos dos detalhes em colunas */
+}
+
+/* Ajuste para a descrição longa/observações */
+.detail-entry:last-child strong {
+  display: block;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+/* Animação de entrada do Modal */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   CARRINHO FLUTUANTE E ELEMENTOS DO COMPLEMENTO DO WHATSAPP
+   ========================================================================== */
+.carrinho-flutuante {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: var(--accent-color);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+  transition: transform 0.2s ease;
+}
+
+.carrinho-flutuante:hover {
+  transform: scale(1.1);
+}
+
+#carrinho-contador {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #e74c3c;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 7px;
+  border-radius: 10px;
+  border: 2px solid white;
+}
+
+/* Área rolável fixa para os itens dentro do carrinho */
+#cart-items-container {
+  overflow-y: auto;
+  max-height: 240px; /* Limite confortável para empilhamento */
+  margin-bottom: 10px;
+  padding-right: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Customização fina do scrollbar interno */
+#cart-items-container::-webkit-scrollbar,
+#modal-details::-webkit-scrollbar {
+  width: 6px;
+}
+#cart-items-container::-webkit-scrollbar-thumb,
+#modal-details::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 4px;
+}
+
+.carrinho-item-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border-color);
+  font-size: 14px;
+}
+
+.remover-item-link {
+  color: #e74c3c;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Seções Inferiores Estáveis */
+.compra-secao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.cart-total-container {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  margin: 10px 0 15px 0;
+  padding-top: 5px;
+  flex-shrink: 0;
+}
+
+.form-pedido {
+  flex-shrink: 0;
+}
+
+.form-pedido input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Controles de Quantidade */
+.qtd-seletor {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.qtd-seletor button {
+  background-color: #f1f2f6;
+  border: none;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qtd-seletor input {
+  width: 50px;
+  height: 40px;
+  text-align: center;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  -moz-appearance: textfield;
+}
+
+.qtd-seletor input::-webkit-outer-spin-button,
+.qtd-seletor input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Botões de Ação */
+.btn-sucesso {
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  flex-grow: 1;
+  font-size: 15px;
+}
+
+.btn-whatsapp {
+  background-color: #25d366;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  width: 100%;
+  cursor: pointer;
+  margin-top: 5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (TELAS PEQUENAS)
+   ========================================================================== */
+@media (max-width: 600px) {
+  .detail-entry strong {
+    display: block;
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .main-header {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .compra-secao {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qtd-seletor {
+    justify-content: center;
+  }
+}
